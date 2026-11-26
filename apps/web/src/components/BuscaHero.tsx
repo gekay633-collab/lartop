@@ -47,17 +47,16 @@ export function BuscaHero() {
   }
 
   return (
-    <form onSubmit={aoSubmeter} className="flex flex-col gap-3 rounded-2xl bg-sauge-50/95 p-4 shadow-lg shadow-pinho-900/10 backdrop-blur sm:flex-row sm:items-stretch sm:p-2">
-      <div className="flex flex-1 flex-col gap-1 px-2 py-1 sm:py-2">
+    <form onSubmit={aoSubmeter} className="grid min-w-0 grid-cols-1 gap-3 rounded-2xl bg-sauge-50/95 p-4 shadow-lg shadow-pinho-900/10 backdrop-blur md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center">
+      <div className="flex min-w-0 flex-col gap-1 px-2 py-1 sm:py-2">
         <label htmlFor="cep" className="text-xs font-medium uppercase tracking-wide text-pinho-700">Seu CEP</label>
-        <input id="cep" inputMode="numeric" placeholder="00000-000" value={cep} onChange={(e) => setCep(e.target.value)} maxLength={9} className="bg-transparent font-data text-lg text-pinho-900 outline-none placeholder:text-pinho-900/30" />
+        <input id="cep" inputMode="numeric" autoComplete="postal-code" aria-invalid={Boolean(erro)} aria-describedby={erro ? "busca-cep-erro" : undefined} placeholder="00000-000" value={cep} onChange={(e) => setCep(e.target.value)} maxLength={9} className="w-full min-w-0 rounded bg-transparent font-data text-lg text-pinho-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pinho-700 placeholder:text-pinho-900/30" />
       </div>
 
-      <div className="hidden w-px bg-areia-300 sm:block" />
 
-      <div className="flex flex-1 flex-col gap-1 px-2 py-1 sm:py-2">
+      <div className="flex min-w-0 flex-col gap-1 px-2 py-1 sm:py-2">
         <label htmlFor="categoria" className="text-xs font-medium uppercase tracking-wide text-pinho-700">Serviço</label>
-        <select id="categoria" value={categoria} onChange={(e) => setCategoria(e.target.value)} className="bg-transparent text-base text-pinho-900 outline-none">
+        <select id="categoria" value={categoria} onChange={(e) => setCategoria(e.target.value)} className="w-full min-w-0 rounded bg-transparent text-base text-pinho-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pinho-700">
           <option value="">Todos os serviços</option>
           {categorias.map((c) => (
             <option key={c.slug} value={c.slug}>{c.nome}</option>
@@ -65,9 +64,9 @@ export function BuscaHero() {
         </select>
       </div>
 
-      <button type="submit" className="rounded-xl bg-relva-500 px-6 py-3 font-semibold text-sauge-50 transition hover:bg-relva-600 sm:my-1">Buscar profissionais</button>
+      <button type="submit" className="rounded-xl bg-pinho-700 px-4 py-3 font-semibold text-sauge-50 transition hover:bg-pinho-900">Buscar profissionais</button>
 
-      {erro && <p role="alert" className="text-sm text-terra-600 sm:self-center">{erro}</p>}
+      {erro && <p id="busca-cep-erro" role="alert" className="text-sm text-terra-600 md:col-span-3">{erro}</p>}
     </form>
   );
 }
