@@ -61,15 +61,15 @@ export function Cabecalho() {
   }
 
   const linksNavegacao = !carregado ? null : sessao?.tipo === "ADMIN" ? (
-    <Link href="/admin" className="block py-2 hover:text-pinho-900 sm:py-0">Painel administrativo</Link>
+    <Link href="/admin" className="block py-2 hover:text-pinho-900 lg:py-0">Painel administrativo</Link>
   ) : sessao?.tipo === "PROFISSIONAL" ? (
-    <Link href="/painel" className="block py-2 hover:text-pinho-900 sm:py-0">Meu painel</Link>
+    <Link href="/painel" className="block py-2 hover:text-pinho-900 lg:py-0">Meu painel</Link>
   ) : sessao?.tipo === "CLIENTE" ? (
-    <Link href="/buscar" className="block py-2 hover:text-pinho-900 sm:py-0">Encontrar profissional</Link>
+    <Link href="/buscar" className="block py-2 hover:text-pinho-900 lg:py-0">Encontrar profissional</Link>
   ) : (
     <>
-      <Link href="/buscar" className="block py-2 hover:text-pinho-900 sm:py-0">Encontrar profissional</Link>
-      <Link href="/para-profissionais" className="block py-2 hover:text-pinho-900 sm:py-0">Sou profissional</Link>
+      <Link href="/buscar" className="block py-2 hover:text-pinho-900 lg:py-0">Encontrar profissional</Link>
+      <Link href="/para-profissionais" className="block py-2 hover:text-pinho-900 lg:py-0">Sou profissional</Link>
     </>
   );
 
@@ -78,11 +78,11 @@ export function Cabecalho() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href={sessao?.tipo === "PROFISSIONAL" ? "/painel" : sessao?.tipo === "ADMIN" ? "/admin" : "/"} className="font-display text-2xl font-semibold text-pinho-900">Lartop</Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-pinho-700 sm:flex">
+        <nav className="hidden min-w-0 items-center gap-4 text-sm font-medium text-pinho-700 lg:flex">
           {linksNavegacao}
           {!carregado ? null : sessao ? (
             <div className="flex items-center gap-3">
-              <span className="text-pinho-900">Olá, {sessao.nome.split(" ")[0]}</span>
+              <span className="break-words text-pinho-900">Olá, {sessao.nome.split(" ")[0]}</span>
               <button onClick={() => void sair()} disabled={saindo} className="rounded-lg border border-pinho-900 px-4 py-2 text-pinho-900 transition hover:bg-pinho-900 hover:text-sauge-50 disabled:opacity-50">{saindo ? "Saindo..." : "Sair"}</button>
               {erroSaida && <span role="alert" className="max-w-52 text-xs text-terra-600">{erroSaida}</span>}
             </div>
@@ -91,12 +91,12 @@ export function Cabecalho() {
           )}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {carregado && sessao && (
             <SinoNotificacoes accessToken={sessao.accessToken} tipo={sessao.tipo} />
           )}
           <button onClick={() => setMenuAberto(!menuAberto)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-areia-300 text-pinho-900 sm:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-areia-300 text-pinho-900 lg:hidden"
             aria-label={menuAberto ? "Fechar menu" : "Abrir menu"} aria-expanded={menuAberto}>
             {menuAberto ? "✕" : "☰"}
           </button>
@@ -104,11 +104,11 @@ export function Cabecalho() {
       </div>
 
       {menuAberto && (
-        <nav className="border-t border-areia-300 bg-sauge-50 px-4 py-3 text-sm font-medium text-pinho-700 sm:hidden">
+        <nav aria-label="Menu principal" className="border-t border-areia-300 bg-sauge-50 px-4 py-3 text-sm font-medium text-pinho-700 lg:hidden">
           {linksNavegacao}
           {!carregado ? null : sessao ? (
             <div className="mt-2 flex flex-col gap-2 border-t border-areia-300 pt-3">
-              <span className="text-pinho-900">Olá, {sessao.nome.split(" ")[0]}</span>
+              <span className="break-words text-pinho-900">Olá, {sessao.nome.split(" ")[0]}</span>
               <button onClick={() => void sair()} disabled={saindo} className="rounded-lg border border-pinho-900 px-4 py-2 text-center text-pinho-900 disabled:opacity-50">{saindo ? "Saindo..." : "Sair"}</button>
               {erroSaida && <p role="alert" className="text-sm text-terra-600">{erroSaida}</p>}
             </div>
